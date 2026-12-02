@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d18">
+    <title>CHID BACKGROUND REMOVER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="brand" href="#">
+        <span class="brand-icon">C</span>
+        <span>CHID<span class="blue">.</span></span>
+    </a>
+    <span class="nav-label">BACKGROUND REMOVER</span>
+    <span class="version">FREE TOOL · v1.0</span>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <div class="eyebrow"><span class="live-dot"></span> AI POWERED IMAGE TOOL</div>
+        <h1>Remove Backgrounds.<br><span>Keep What Matters.</span></h1>
+        <p>Remove image backgrounds in seconds. Choose transparent or clean white output. Simple, fast, and free.</p>
+    </section>
+
+    <section class="workspace">
+        <div class="upload-panel">
+            <div class="section-heading">
+                <span>01 / UPLOAD IMAGE</span>
+                <span class="file-limit">MAX 10 MB</span>
+            </div>
+
+            <label class="drop-zone" id="dropZone" for="imageInput">
+                <div class="upload-icon">↑</div>
+                <h3>Drop your image here</h3>
+                <p>or <span>browse files</span> from your device</p>
+                <small>JPG · PNG · WEBP</small>
+            </label>
+            <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" hidden>
+
+            <div class="selected-file" id="selectedFile">
+                <span class="file-symbol">IMG</span>
+                <div class="file-info">
+                    <strong id="fileName">image.png</strong>
+                    <small id="fileSize">0 MB</small>
+                </div>
+                <button type="button" id="removeFile" class="remove-file" aria-label="Remove image">×</button>
+            </div>
+
+            <div class="section-heading output-heading">
+                <span>02 / BACKGROUND</span>
+            </div>
+
+            <div class="background-options">
+                <button type="button" class="background-option active" data-background="transparent">
+                    <span class="transparent-preview"></span>
+                    <span>Transparent</span>
+                    <small>PNG</small>
+                </button>
+                <button type="button" class="background-option" data-background="white">
+                    <span class="white-preview"></span>
+                    <span>White</span>
+                    <small>JPG</small>
+                </button>
+            </div>
+
+            <button type="button" id="processBtn" class="process-btn" disabled>
+                <span>✦</span> Remove Background
+            </button>
+            <p class="privacy-note">Your image is processed by our server. Upload only images you have permission to use.</p>
+        </div>
+
+        <div class="preview-panel">
+            <div class="section-heading">
+                <span>03 / PREVIEW</span>
+                <span class="preview-status" id="previewStatus">WAITING FOR IMAGE</span>
+            </div>
+
+            <div class="preview-area" id="previewArea">
+                <div class="empty-preview" id="emptyPreview">
+                    <div class="preview-placeholder">✧</div>
+                    <h3>Your result will appear here</h3>
+                    <p>Upload an image to get started.</p>
+                </div>
+
+                <img id="resultImage" alt="Background removed result" hidden>
+                <div class="loading-overlay" id="loadingOverlay" hidden>
+                    <div class="loader"></div>
+                    <strong>Removing background...</strong>
+                    <small>AI is processing your image</small>
+                </div>
+            </div>
+
+            <a id="downloadBtn" class="download-btn disabled" href="#" download>
+                ↓ Download Image
+            </a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div><span>✦</span><strong>AI powered</strong><small>Automatic background removal</small></div>
+        <div><span>◈</span><strong>Two backgrounds</strong><small>Transparent or white</small></div>
+        <div><span>↓</span><strong>Easy download</strong><small>PNG and JPG output</small></div>
+    </section>
+</main>
+
+<footer>
+    <div>CHID BACKGROUND REMOVER <span>© 2026</span></div>
+    <div>DEVELOPED BY <strong>CHIDEN PAUL ESPRA</strong></div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
